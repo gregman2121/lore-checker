@@ -1,0 +1,158 @@
+Once [[Harbinger]] possesses a [[Collector]] on the battlefield, it has a series of quotes that it will say.
+
+== General Quotes ==
+{{blockquote|This hurts you.}}
+{{blockquote|This is true power.}}
+{{blockquote|We fight as one.}}    
+{{blockquote|You cannot resist.}}
+{{blockquote|This is what you face.}}
+{{blockquote|The forces of the universe bend to me.}}
+{{blockquote|Our power is unmatched.}}
+{{blockquote|Your form is fragile.}}
+{{blockquote|Nothing stands against us.}}
+{{blockquote|Face your annihilation.}}
+{{blockquote|You are bacteria.}}
+{{blockquote|You are shortsighted.}}
+{{blockquote|Irrelevant.}}
+{{blockquote|Pitiful.}}
+{{blockquote|These attacks are pointless.}}
+{{blockquote|This body does not matter.}}
+{{blockquote|The flesh is a machine.}}
+{{blockquote|You are vermin.}}
+{{blockquote|We will end you.}}
+{{blockquote|They are bacteria.}}
+{{blockquote|We are unstoppable.}}
+{{blockquote|Evolution cannot be stopped.}}
+{{blockquote|They will be as we are.}}
+{{blockquote|They are vermin.}}
+{{blockquote|We are the beginning, you are the end.}}
+{{blockquote|We are superior.}}
+{{blockquote|Swarm their position.}}
+{{blockquote|Overwhelm them.}}
+{{blockquote|Fight as one.}}
+{{blockquote|Surround them.}}
+{{blockquote|Relinquish your form to us.}}
+{{blockquote|You prolong the inevitable.}}
+{{blockquote|Your death is assured.}}
+{{blockquote|Embrace perfection.}}
+{{blockquote|Hope is irrelevant.}}
+{{blockquote|I sense your weakness.}}
+{{blockquote|I will show you true power.}}
+{{blockquote|Your attacks are primitive.}}
+{{blockquote|You cannot sustain your attack.}}
+{{blockquote|This delay is pointless.}}
+{{blockquote|There is no fear.}}
+{{blockquote|Your attack is an insult.}}
+{{blockquote|You are no longer relevant.}}
+{{blockquote|My attacks will tear you apart.}}       
+{{blockquote|We are limitless.}}
+
+== Quotes about Shepard ==
+{{blockquote|Preserve Shepard's body if possible.}}
+{{blockquote|You will know pain, Shepard.}}
+{{blockquote|I know you feel this.}}
+{{blockquote|Neutralize Commander Shepard.}}
+{{blockquote|If I must tear you apart, Shepard, I will.}}
+{{blockquote|Impressive, Shepard.}}
+{{blockquote|Focus on Shepard.}}
+{{blockquote|Stop, Shepard.}}
+{{blockquote|You cannot stop us, Shepard.}}
+{{blockquote|Shepard, you cannot stop us.}}
+{{blockquote|Shepard, you could have been useful.}}
+{{blockquote|Shepard, your interference has ended.}}
+{{blockquote|Shepard, submit now.}}
+{{blockquote|You escaped us before, Shepard, not again.}}
+{{blockquote|You will regret your resistance, Shepard.}}
+{{blockquote|You cannot escape your destiny, Shepard.}}
+{{blockquote|You are arrogant, Shepard, you will learn.}}
+{{blockquote|Why do you resist us, Shepard?}}
+{{blockquote|You cannot kill me, Shepard.}}
+{{blockquote|Shepard, I always survive.}}
+{{blockquote|Flee while you can, Shepard.}}
+
+== Quotes about the Squad ==
+{{blockquote|Your allies have fallen, Shepard.}}
+{{blockquote|You have no one left, Shepard.}}
+{{blockquote|Your minions have failed, Shepard.}}
+{{blockquote|And now you stand alone, Shepard.}}
+{{blockquote|[[Tali'Zorah vas Neema|Quarian]]; considered due to cybernetic augmentation, weakened immune system too debilitating.}}
+{{blockquote|[[Thane Krios|Drell]]; useless, insufficient numbers.}}
+{{blockquote|[[Zaeed Massani|Human]]; viable possibility, aggression factor useful if controlled.}}
+{{blockquote|[[Samara|Asari]]; reliance upon alien species for reproduction shows genetic weakness.}}
+{{blockquote|[[Mordin Solus|Salarian]]; insufficient lifespan, fragile genetic structure.}}
+{{blockquote|[[Miranda Lawson|Human]]; viable possibility, impressive genetic malleability.}}
+{{blockquote|[[Legion|Geth]]; an annoyance, limited utility.}}
+{{blockquote|[[Kasumi Goto|Human]]; viable possibility, impressive technical potential.}}
+{{blockquote|[[Jacob Taylor|Human]]; viable possibility, if emotional drives are subjugated.}}
+{{blockquote|[[Jack|Human]]; viable possibility, great biotic potential.}}
+{{blockquote|[[Grunt|Krogan]]; sterilised race, potential wasted.}}
+{{blockquote|[[Garrus Vakarian|Turian]]; you are considered...too primitive.}}
+
+== Quotes about Harbinger ==
+{{blockquote|I am Harbinger.}}
+{{blockquote|I am the Harbinger of your perfection.}}
+{{blockquote|I am the Harbinger of your ascendance.}}
+{{blockquote|I am unstoppable.}}
+{{blockquote|You cannot stop us.}}
+{{blockquote|You will not stop me.}}
+{{blockquote|We are Harbinger.}}
+
+== Pain Quotes ==
+{{blockquote|Such beings need never fear pain.}}
+{{blockquote|Sentient beings need never fear pain.}}
+{{blockquote|There is no pain.}}
+{{blockquote|You only damage the vessel, you cannot hurt me.}}
+{{blockquote|This body's pain is irrelevant.}}
+{{blockquote|Pain is an illusion.}}
+
+== Dead Quotes ==
+{{blockquote|Leave the dead where they fall.}}
+{{blockquote|The dead are useless.}}
+{{Blockquote|Continue.}}
+{{Blockquote|Attack.}}   
+{{blockquote|Ignore the fallen.}} 
+{{blockquote|Kill one and one hundred will replace it.}}
+
+== Destiny Quotes ==
+{{blockquote|Your worlds will become our laboratories.}}
+{{blockquote|We are your genetic destiny.}}
+{{blockquote|You do not yet comprehend your place in things.}}
+{{blockquote|We are the Harbinger of your perfection.}}
+{{blockquote|You are ignorant, we are knowing.}}
+{{blockquote|We are the Harbinger of your ascendance.}}
+{{blockquote|You have merely delayed the inevitable.}}
+{{blockquote|The experiments will continue, Shepard.}}
+{{blockquote|Take what is useful, destroy the rest.}}
+{{blockquote|Progress cannot be halted.}}
+{{blockquote|We are the Harbinger of your destiny.}}
+
+== Taking Control ==
+{{blockquote|Assuming direct control.}}
+{{blockquote|Assuming control.}}
+{{blockquote|We are assuming control.}}
+{{blockquote|I will direct this personally.}}
+{{blockquote|Direct intervention is necessary.}}
+{{blockquote|Assuming control of this form.}}
+
+== Releasing Control ==
+{{blockquote|Releasing this form.}}
+{{blockquote|We are not finished.}}
+{{blockquote|Releasing control of this form.}}
+{{blockquote|We are your destiny.}}
+{{blockquote|Releasing control.}}
+{{blockquote|This form is redundant.}}
+{{blockquote|I will find you again.}}
+{{blockquote|We do not die.}}
+{{blockquote|This form is irrelevant.}}
+{{blockquote|This changes nothing, Shepard.}}
+{{blockquote|This shell is only a vehicle.}}
+{{blockquote|Destroying this body gains you nothing.}}
+{{blockquote|You have failed.}}
+{{blockquote|You have only delayed the inevitable.}}
+{{blockquote|I am releasing this form.}}
+{{blockquote|This is not the conclusion.}}
+{{blockquote|I am limitless. You are bacteria.}}
+
+{{Navbox unique dialogue}}
+
+[[Category:Unique dialogue]]

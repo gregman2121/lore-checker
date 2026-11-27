@@ -1,0 +1,317 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 143135,
+    "ns": 0,
+    "title": "BioWare: Stories and Secrets from 25 Years of Game Development"
+   },
+   {
+    "pageid": 143137,
+    "ns": 0,
+    "title": "BioWare: Stories and Secrets from 25 Years of Game Development/BioWare Labs"
+   },
+   {
+    "pageid": 143136,
+    "ns": 0,
+    "title": "BioWare: Stories and Secrets from 25 Years of Game Development/The Making of Mass Effect"
+   },
+   {
+    "pageid": 143138,
+    "ns": 0,
+    "title": "BioWare: Stories and Secrets from 25 Years of Game Development/The Making of Mass Effect 2"
+   },
+   {
+    "pageid": 143139,
+    "ns": 0,
+    "title": "BioWare: Stories and Secrets from 25 Years of Game Development/The Making of Mass Effect 3"
+   },
+   {
+    "pageid": 143140,
+    "ns": 0,
+    "title": "BioWare: Stories and Secrets from 25 Years of Game Development/The Making of Mass Effect: Andromeda"
+   },
+   {
+    "pageid": 4491,
+    "ns": 0,
+    "title": "Books"
+   },
+   {
+    "pageid": 3496,
+    "ns": 0,
+    "title": "Galactic Codex: Essentials Edition 2183"
+   },
+   {
+    "pageid": 143144,
+    "ns": 0,
+    "title": "Mass Effect 2 Art Book"
+   },
+   {
+    "pageid": 143146,
+    "ns": 0,
+    "title": "Mass Effect 2 Art Book/Texts"
+   },
+   {
+    "pageid": 131294,
+    "ns": 0,
+    "title": "Mass Effect Andromeda: Annihilation"
+   },
+   {
+    "pageid": 130611,
+    "ns": 0,
+    "title": "Mass Effect Andromeda: Initiation"
+   },
+   {
+    "pageid": 131293,
+    "ns": 0,
+    "title": "Mass Effect Andromeda: Nexus Uprising"
+   },
+   {
+    "pageid": 143454,
+    "ns": 0,
+    "title": "Mass Effect Art Book"
+   },
+   {
+    "pageid": 143458,
+    "ns": 0,
+    "title": "Mass Effect: A Future Imagined"
+   },
+   {
+    "pageid": 3433,
+    "ns": 0,
+    "title": "Mass Effect: Ascension"
+   },
+   {
+    "pageid": 35834,
+    "ns": 0,
+    "title": "Mass Effect: Deception"
+   },
+   {
+    "pageid": 10123,
+    "ns": 0,
+    "title": "Mass Effect: Retribution"
+   },
+   {
+    "pageid": 2105,
+    "ns": 0,
+    "title": "Mass Effect: Revelation"
+   },
+   {
+    "pageid": 143151,
+    "ns": 0,
+    "title": "Mass Effect: The Official Cocktail Book"
+   },
+   {
+    "pageid": 5208,
+    "ns": 0,
+    "title": "The Art of Mass Effect"
+   },
+   {
+    "pageid": 142002,
+    "ns": 0,
+    "title": "The Art of Mass Effect/A Galaxy of Details"
+   },
+   {
+    "pageid": 142004,
+    "ns": 0,
+    "title": "The Art of Mass Effect/Alien Worlds"
+   },
+   {
+    "pageid": 141997,
+    "ns": 0,
+    "title": "The Art of Mass Effect/Heroes and Villains"
+   },
+   {
+    "pageid": 141998,
+    "ns": 0,
+    "title": "The Art of Mass Effect/Life-Forms"
+   },
+   {
+    "pageid": 142001,
+    "ns": 0,
+    "title": "The Art of Mass Effect/Transport"
+   },
+   {
+    "pageid": 141911,
+    "ns": 0,
+    "title": "The Art of the Mass Effect Trilogy"
+   },
+   {
+    "pageid": 141912,
+    "ns": 0,
+    "title": "The Art of the Mass Effect Trilogy/Mass Effect"
+   },
+   {
+    "pageid": 141913,
+    "ns": 0,
+    "title": "The Art of the Mass Effect Trilogy/Mass Effect 2"
+   },
+   {
+    "pageid": 141914,
+    "ns": 0,
+    "title": "The Art of the Mass Effect Trilogy/Mass Effect 3"
+   },
+   {
+    "pageid": 143237,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3"
+   },
+   {
+    "pageid": 143248,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 10: The Darkest Hours"
+   },
+   {
+    "pageid": 143249,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 11: The Perfect Illusion"
+   },
+   {
+    "pageid": 143250,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 12: The Letter on the Door"
+   },
+   {
+    "pageid": 143239,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 1: The Beginning of the End"
+   },
+   {
+    "pageid": 143240,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 2: The Little Tinkerer"
+   },
+   {
+    "pageid": 143241,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 3: The Doctors"
+   },
+   {
+    "pageid": 143242,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 4: Codename SFX"
+   },
+   {
+    "pageid": 143243,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 5: The Possibility Space"
+   },
+   {
+    "pageid": 143244,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 6: That Which Is True"
+   },
+   {
+    "pageid": 143245,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 7: The Two-Front Team Assault"
+   },
+   {
+    "pageid": 143246,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 8: Devastatingly Impactful Choices"
+   },
+   {
+    "pageid": 143247,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Chapter 9: The Illusive Date"
+   },
+   {
+    "pageid": 143238,
+    "ns": 0,
+    "title": "The Final Hours of Mass Effect 3/Welcome"
+   },
+   {
+    "pageid": 137839,
+    "ns": 14,
+    "title": "Category:Annihilation"
+   },
+   {
+    "pageid": 5159,
+    "ns": 14,
+    "title": "Category:Ascension"
+   },
+   {
+    "pageid": 37921,
+    "ns": 14,
+    "title": "Category:Deception"
+   },
+   {
+    "pageid": 134842,
+    "ns": 14,
+    "title": "Category:Initiation"
+   },
+   {
+    "pageid": 133699,
+    "ns": 14,
+    "title": "Category:Nexus Uprising"
+   },
+   {
+    "pageid": 18615,
+    "ns": 14,
+    "title": "Category:Retribution"
+   },
+   {
+    "pageid": 5550,
+    "ns": 14,
+    "title": "Category:Revelation"
+   },
+   {
+    "pageid": 5207,
+    "ns": 6,
+    "title": "File:ArtofMassEffect.jpg"
+   },
+   {
+    "pageid": 134838,
+    "ns": 6,
+    "title": "File:Initiation amazon rip.png"
+   },
+   {
+    "pageid": 136442,
+    "ns": 6,
+    "title": "File:Mass Effect Andromeda Annihilation.png"
+   },
+   {
+    "pageid": 37197,
+    "ns": 6,
+    "title": "File:Mass Effect Deception.png"
+   },
+   {
+    "pageid": 127032,
+    "ns": 6,
+    "title": "File:Mass effect Galactic codex essentials edition 2183.jpg"
+   },
+   {
+    "pageid": 3712,
+    "ns": 6,
+    "title": "File:ME Ascension.jpg"
+   },
+   {
+    "pageid": 10124,
+    "ns": 6,
+    "title": "File:ME Retribution Cover.jpg"
+   },
+   {
+    "pageid": 3691,
+    "ns": 6,
+    "title": "File:MERevelation.jpg"
+   },
+   {
+    "pageid": 4622,
+    "ns": 6,
+    "title": "File:MERevelation2.jpg"
+   },
+   {
+    "pageid": 134836,
+    "ns": 6,
+    "title": "File:Nexus Uprising amazon rip.png"
+   },
+   {
+    "pageid": 131199,
+    "ns": 6,
+    "title": "File:The Art of Mass Effect Andromeda.png"
+   }
+  ]
+ }
+}

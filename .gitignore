@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+reports/
+.superpowers/
+app/my_config.json
+claude_usage.json
+tests/acceptance/private/
+.playwright-mcp/
+.claude/skills/lore-check/games.json
