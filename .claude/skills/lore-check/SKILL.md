@@ -1,6 +1,6 @@
 ---
 name: lore-check
-description: Fact-check a video game lore script, or anyone's lore claims, against the game's own wiki, claim by claim, with quotes that code has verified are really on the source page. Use when the user says "lore check", "fact-check this script", "verify this lore", "is this video accurate", or pastes a YouTube lore video link to check.
+description: Fact-check a video game lore script, or anyone's lore claims, against the game's own wiki, claim by claim, with quotes that code has verified are really on the source page. Also writes a research brief on a lore topic from the wiki, every fact backed by a verified quote. Use when the user says "lore check", "fact-check this script", "verify this lore", "is this video accurate", pastes a YouTube lore video link to check, or says "lore brief", "research <topic>", "what does the wiki say about".
 ---
 
 # Lore check
@@ -110,3 +110,49 @@ Add `--fresh` to skip the 7-day cache. Exit 3 means the wiki or the file failed:
    `url` from `verify`, written as `[Page title](url)`. Quotes stay short: one or two sentences, never whole codex
    entries or book passages. Then print the one-line summary.
 6. **Never edit the script or the input file.** Offer the suggested fixes and wait for a yes.
+
+## Research mode: a lore brief
+
+When asked for a brief or research on a topic ("lore brief: the fall of Thessia"), you write a fact sheet to write a
+script from, instead of checking one. The same rules hold: **no memory, every fact rests on a quote that `LC verify`
+passed (exit 0)**, and every fact carries its tier and link.
+
+1. **Game**, as in step 1 above.
+2. **Find the pages.** Search the topic, its main characters, places and missions (at most **12 searches** in all).
+   Pick the 3 to 8 pages that matter most and read them with `--grep` on the topic's key words. **Always** run
+   `LC dialogue` too and grep the dialogue pages of the topic's 1 or 2 main characters, so "Lines worth quoting"
+   has spoken lines whenever the wiki has them; look at their `subpages` as well.
+3. **Collect facts.** Take 15 to 40 facts, each one sentence in your own words plus a short quote that `verify`
+   passed. Use exit 0 quotes only; drop any fact whose quote won't verify. Read `before` and `after` so a fact isn't
+   torn out of its context. Hedged or speculation-tier sentences go only under Fan theories, never under Facts.
+4. **Write the brief** to `reports/lore-brief-<topic-slug>-<YYYY-MM-DD>.md` (add `-2`, `-3` if that file exists):
+
+   ```
+   # Lore brief: <topic>, <date>
+   One line on which wiki and how many pages were read.
+
+   ## Summary
+   A short paragraph, built only from the facts below.
+
+   ## Facts
+   | # | Fact | Quote | Tier | Link |
+
+   ## Timeline
+   - <when>: <what happened> (fact #N). Only when the facts give an order or dates.
+
+   ## Lines worth quoting
+   | Speaker | Line | Where | Link |   (dialogue or codex text that verified, in-game tier only)
+
+   ## Fan theories and open questions
+   - What the wiki hedges or puts under Speculation/Trivia, labelled "fan theory, not canon".
+
+   ## Where the wiki disagrees with itself
+   - Two pages that say different things, both quoted. Leave the section out if there are none.
+
+   ## Pages read
+   - [Title](url) for every page used.
+   ```
+
+   Book-only facts say "book canon" in the Fact column. Quotes stay short: one or two sentences, never whole codex
+   entries or book passages. Count the rows of the Facts table before writing the header line: the numbers in
+   it must match the tables. Then print one line: how many facts, how many pages.

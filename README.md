@@ -40,6 +40,14 @@ Known weak spot: a line the script paraphrases from dialogue can come back confi
 even when the real in-game wording differs. The report adds a wording note, but treat confirmed dialogue as worth a
 second look.
 
+## Research briefs
+
+Writing a new script? Ask for a brief instead of a check: type a topic in the app ("the fall of Thessia"), or say
+"lore brief: <topic>" to the skill. You get a fact sheet built from the wiki: a summary, a facts table where every
+fact has a short quote that passed `verify`, a timeline, in-game lines worth quoting, fan theories kept apart, and the
+pages it read. It's saved as `reports/lore-brief-<topic>-<date>.md`. Briefs need Claude; the Gemini engine only checks
+scripts. The Thessia brief took about 90 seconds on Sonnet, and every quote I spot-checked passed `verify`.
+
 ## Source tiers
 
 Every verdict names where its quote came from:

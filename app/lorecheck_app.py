@@ -44,12 +44,14 @@ def claude_exe():
 LORECHECK = "py .claude/skills/lore-check/lorecheck.py"
 
 
-def build_command(input_path, game, model):
+def build_command(input_path, game, model, topic=None):
     """The headless run may only run lorecheck.py, read inside the repo and write in reports/. No acceptEdits:
     that would auto-approve edits anywhere in the repo, the guardrail's own code included. Script and wiki text
     are untrusted input, so the permissions are what keep a prompt injection from doing harm."""
-    prompt = (f"Use the lore-check skill on {input_path} for game {game}. Write the report next to it. "
-              f"Run the tool exactly as `{LORECHECK} <command> ...` from the current directory: no cd, no variables.")
+    task = (f"Use the lore-check skill in research mode: write a lore brief for game {game} on this topic: {topic}. "
+            "Write it in reports/. " if topic else
+            f"Use the lore-check skill on {input_path} for game {game}. Write the report next to it. ")
+    prompt = task + f"Run the tool exactly as `{LORECHECK} <command> ...` from the current directory: no cd, no variables."
     # --setting-sources project: the repo's skill loads, the user's own hooks and plugins stay out of the run
     return [claude_exe(), "-p", prompt, "--model", model,
             "--allowedTools", f"Bash({LORECHECK} *)", "Read(./**)", "Edit(./reports/**)",
@@ -81,14 +83,15 @@ def last_result(stdout):
     return ""
 
 
-def new_report(folder, since):
-    found = [p for p in Path(folder).glob("lore-check-*.md") if p.stat().st_mtime >= since]
+def new_report(folder, since, pattern="lore-check-*.md"):
+    found = [p for p in Path(folder).glob(pattern) if p.stat().st_mtime >= since]
     return max(found, key=lambda p: p.stat().st_mtime) if found else None
 
 
 # ---- progress -------------------------------------------------------------------------------------------------
 
 STAGES = [("read", "Reading the script"), ("check", "Checking claims"), ("write", "Writing the report")]
+BRIEF_STAGES = [("read", "Getting started"), ("check", "Collecting facts"), ("write", "Writing the brief")]
 
 
 def describe(line):
@@ -164,11 +167,12 @@ def stream_run(cmd, on_line, timeout=TIMEOUT):
     return SimpleNamespace(returncode=p.returncode, stdout="".join(out), stderr="".join(err))
 
 
-def run_claude(input_path, game, model, run=None, on_line=lambda line: None):
-    """One skill run. Returns the report's text, or raises RuntimeError with the reason. `run` is for tests: a
-    subprocess.run-style callable whose output is replayed through on_line afterwards."""
+def run_claude(input_path, game, model, run=None, on_line=lambda line: None, topic=None):
+    """One skill run: a script check, or a research brief when `topic` is set. Returns the report's text, or raises
+    RuntimeError with the reason. `run` is for tests: a subprocess.run-style callable whose output is replayed
+    through on_line afterwards."""
     since = time.time() - 1
-    cmd = build_command(input_path, game, model)
+    cmd = build_command(input_path, game, model, topic)
     started = time.monotonic()
     try:
         if run is None:
@@ -183,7 +187,7 @@ def run_claude(input_path, game, model, run=None, on_line=lambda line: None):
     except subprocess.TimeoutExpired:
         raise RuntimeError("claude ran for 30 minutes without finishing.") from None
     save_usage(r.stdout or "")
-    report = new_report(Path(input_path).parent, since)
+    report = new_report(REPORTS, since, "lore-brief-*.md") if topic else new_report(Path(input_path).parent, since)
     if r.returncode != 0 or not report:
         if run is None and time.monotonic() - started >= TIMEOUT:
             raise RuntimeError("claude ran for 30 minutes without finishing.")
@@ -203,12 +207,14 @@ def default_gemini(input_path, game, say=lambda m: None):
 DEFAULT_GEMINI = default_gemini
 
 
-def start_job(input_path, game, engine="auto", run=None, gemini=None):
-    """Run a check in the background. Auto picks the model from the usage numbers; a failed Claude run falls back
-    to Gemini, and the job's engine line says which ran and why."""
+def start_job(input_path, game, engine="auto", run=None, gemini=None, topic=None):
+    """Run a check, or a research brief when `topic` is set, in the background. Auto picks the model from the usage
+    numbers; a failed Claude check falls back to Gemini, and the job's engine line says which ran and why. Briefs
+    are Claude only: the Gemini engine has no research mode."""
     gemini = gemini or DEFAULT_GEMINI
     job_id = uuid.uuid4().hex[:8]
-    job = JOBS[job_id] = {"state": "running", "report": None, "error": None, "engine": engine, "input": str(input_path),
+    job = JOBS[job_id] = {"state": "running", "report": None, "error": None, "engine": engine,
+                          "input": f"Brief: {topic}" if topic else Path(input_path).name, "topic": topic,
                           "game": GAMES.get(game, {}).get("name", game), "stage": "read", "steps": [],
                           "lookups": 0, "progress": None, "started": time.time(), "finished": None}
 
@@ -223,13 +229,18 @@ def start_job(input_path, game, engine="auto", run=None, gemini=None):
                 why = f"auto: {why}"
             else:
                 model, why = engine, "picked"
+            if model == "gemini" and topic:
+                raise RuntimeError(f"Research briefs need Claude, and the engine came out as Gemini ({why}). "
+                                   "Pick Opus, Sonnet or Haiku and try again.")
             if model == "gemini":
                 job["engine"] = f"gemini ({why})"
                 return job.update(state="done", report=gemini(input_path, game, say=gemini_say(job)))
             job["engine"] = f"claude {model} ({why})"
             try:
-                return job.update(state="done", report=run_claude(input_path, game, model, run, on_line))
+                return job.update(state="done", report=run_claude(input_path, game, model, run, on_line, topic))
             except Exception as e:
+                if topic:
+                    raise
                 claude_error = str(e) or type(e).__name__
             job["engine"] = f"gemini (fallback: {claude_error[:200]})"
             job.update(lookups=0, steps=[], stage="read")
@@ -442,15 +453,20 @@ def form_html(query=""):
  placeholder="Search any game: Elden Ring, Hollow Knight, The Witcher…" aria-label="Search for a game">
 <button type="submit" form="find" class="ghost">Find wiki</button></div>{note_html}
 <div class="choices">{cards}</div></section>
-<section class="card"><h2><span class="num">2</span>Add the script</h2>
+<section class="card"><h2><span class="num">2</span>Check a script, or research a topic</h2>
 <textarea name="text" aria-label="Script text" placeholder="Paste the script here…"></textarea>
 <div class="drop"><span>or upload a file</span><input type="file" name="file" accept=".md,.txt,.docx,.pdf"
- aria-label="Script file"></div></section>
+ aria-label="Script file"></div>
+<p class="hint" style="margin-top:1.1rem">Writing a new script? Leave the box empty and ask for a research brief:
+the wiki's facts on one topic, each with a verified quote.</p>
+<input type="search" name="topic" maxlength="200" aria-label="Research topic" style="margin-top:.5rem"
+ placeholder="Topic for a research brief, e.g. the fall of Thessia"></section>
 <section class="card"><h2><span class="num">3</span>Engine</h2>
 <div class="pills">{engines}</div>
-<p class="hint">Auto picks Opus, Haiku or Gemini from your weekly Claude usage. If Claude fails, Gemini takes over.</p>
+<p class="hint">Auto picks Opus, Haiku or Gemini from your weekly Claude usage. If Claude fails, Gemini takes over.
+Research briefs need Claude.</p>
 </section>
-<div class="actions"><button type="submit">Check the lore</button></div></form>""")
+<div class="actions"><button type="submit">Go</button></div></form>""")
 
 
 def elapsed(job):
@@ -459,10 +475,11 @@ def elapsed(job):
 
 
 def progress_html(job):
-    order = [s for s, _ in STAGES]
+    labels = BRIEF_STAGES if job.get("topic") else STAGES
+    order = [s for s, _ in labels]
     now = order.index(job["stage"]) if job["stage"] in order else 0
     stages = "".join(f'<div class="stage {"done" if i < now else "now" if i == now else ""}">{label}</div>'
-                     for i, (_, label) in enumerate(STAGES))
+                     for i, (_, label) in enumerate(labels))
     if job["progress"]:
         n, total = job["progress"]
         bar = f'<div class="bar"><i style="width:{round(100 * n / max(total, 1))}%"></i></div>'
@@ -500,15 +517,17 @@ class Handler(BaseHTTPRequestHandler):
         job = JOBS.get(m.group(1)) if m else None
         if not job:
             return self.send(404, page_html("Not found", '<p><a href="/">Back</a></p>'))
-        sub = f"{job['game']} · {Path(job['input']).name}"
+        sub, brief = f"{job['game']} · {job['input']}", bool(job.get("topic"))
         if job["state"] == "running":
-            return self.send(200, page_html("Checking the lore…", progress_html(job), refresh=True, subtitle=sub))
+            return self.send(200, page_html("Researching…" if brief else "Checking the lore…", progress_html(job),
+                                            refresh=True, subtitle=sub))
         if job["state"] == "error":
-            return self.send(200, page_html("The check failed", f'<section class="card"><p class="muted">'
+            return self.send(200, page_html("The run failed", f'<section class="card"><p class="muted">'
                                             f"{html.escape(job['engine'])}</p><pre class=\"error\">"
                                             f"{html.escape(job['error'])}</pre></section>"
                                             '<a class="btn" href="/">Try again</a>', subtitle=sub))
-        return self.send(200, page_html("Lore check report", f'<p class="muted">{html.escape(job["engine"])} · '
+        return self.send(200, page_html("Lore brief" if brief else "Lore check report",
+                                        f'<p class="muted">{html.escape(job["engine"])} · '
                                         f'took {elapsed(job)}</p><section class="card report">'
                                         f"{render_report(job['report'])}</section>"
                                         '<a class="btn" href="/">Check another</a>', subtitle=sub))
@@ -540,6 +559,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, page_html("Unknown game", '<p><a href="/">Back</a></p>'))
         REPORTS.mkdir(exist_ok=True)
         stamp = dt.datetime.now().strftime("%Y-%m-%d-%H%M")
+        engine = fields.get("engine", "auto")
+        engine = engine if engine in ENGINES else "auto"
+        topic = " ".join(fields.get("topic", "").split())[:200]  # one line: it goes into the prompt
+        if topic and not upload and not fields.get("text", "").strip():
+            job_id = start_job(None, game, engine, topic=topic)
+            return self.send(303, "", headers=[("Location", f"/job/{job_id}")])
         if upload:
             dest = REPORTS / f"{stamp}-{safe_name(upload[0])}"
             dest.write_bytes(upload[1])
@@ -547,9 +572,9 @@ class Handler(BaseHTTPRequestHandler):
             dest = REPORTS / f"{stamp}.md"
             dest.write_text(fields["text"].replace("\r\n", "\n"), encoding="utf-8")  # browsers send CRLF
         else:
-            return self.send(400, page_html("Nothing to check", '<p>Paste text or choose a file. <a href="/">Back</a></p>'))
-        engine = fields.get("engine", "auto")
-        job_id = start_job(dest, game, engine if engine in ENGINES else "auto")
+            return self.send(400, page_html("Nothing to check", '<p>Paste text, choose a file, or type a research '
+                                            'topic. <a href="/">Back</a></p>'))
+        job_id = start_job(dest, game, engine)
         self.send(303, "", headers=[("Location", f"/job/{job_id}")])
 
     def log_message(self, *args):

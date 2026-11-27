@@ -138,6 +138,37 @@ class AppTests(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertLess(time.monotonic() - start, 10)
 
+    def test_brief_command_keeps_the_same_permissions(self):
+        cmd = app.build_command(None, "mass-effect", "sonnet", topic="the fall of Thessia")
+        prompt = cmd[cmd.index("-p") + 1]
+        self.assertIn("research mode", prompt)
+        self.assertIn("the fall of Thessia", prompt)
+        self.assertEqual(cmd[cmd.index("--allowedTools"):cmd.index("--permission-mode")],
+                         app.build_command(self.input, "mass-effect", "sonnet")[
+                             cmd.index("--allowedTools"):cmd.index("--permission-mode")])
+
+    def test_brief_job_reads_the_brief_from_reports(self):
+        old, app.REPORTS = app.REPORTS, self.dir
+        self.addCleanup(setattr, app, "REPORTS", old)
+
+        def run(cmd, **kw):
+            (self.dir / "lore-brief-thessia-2026-11-26.md").write_text("# Lore brief: Thessia", encoding="utf-8")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        job = wait(app.start_job(None, "mass-effect", engine="sonnet", run=run, topic="Thessia"))
+        self.assertEqual(job["state"], "done", job)
+        self.assertIn("Lore brief", job["report"])
+        self.assertIn("Collecting facts", app.progress_html({**job, "state": "running"}))
+
+    def test_brief_never_falls_back_to_gemini(self):
+        def gemini(p, g, say):
+            raise AssertionError("gemini has no research mode")
+        run = lambda cmd, **kw: SimpleNamespace(returncode=1, stdout="", stderr="limit hit")
+        job = wait(app.start_job(None, "mass-effect", engine="sonnet", run=run, gemini=gemini, topic="Thessia"))
+        self.assertEqual(job["state"], "error")
+        self.assertIn("limit hit", job["error"])
+        job = wait(app.start_job(None, "mass-effect", engine="gemini", gemini=gemini, topic="Thessia"))
+        self.assertIn("need Claude", job["error"])
+
     def test_describe_ignores_noise(self):
         self.assertEqual(app.describe("not json"), [])
         self.assertEqual(app.describe(json.dumps({"type": "result"})), [])
@@ -169,7 +200,8 @@ class ServerTests(unittest.TestCase):
         self.dir = Path(tempfile.mkdtemp())
         self.old = app.REPORTS, app.start_job
         app.REPORTS, self.started = self.dir, []
-        app.start_job = lambda path, game, engine="auto": self.started.append(Path(path)) or "j1"
+        app.start_job = lambda path, game, engine="auto", topic=None: (
+            self.started.append(Path(path) if path else ("topic", topic)) or "j1")
         self.srv = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
         self.port = self.srv.server_address[1]
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
@@ -295,6 +327,15 @@ class ServerTests(unittest.TestCase):
         finally:
             app.lorecheck.find_wiki = old
         self.assertIn("hollowknight", json.loads((self.dir / "games.json").read_text(encoding="utf-8")))
+
+    def test_topic_alone_starts_a_brief(self):
+        status = self.post({"game": "mass-effect", "topic": "the fall\r\nof  Thessia", "token": app.TOKEN})
+        self.assertEqual(status, 303)
+        self.assertEqual(self.started, [("topic", "the fall of Thessia")])
+
+    def test_script_wins_over_topic(self):
+        self.post({"game": "mass-effect", "text": "Javik", "topic": "Thessia", "token": app.TOKEN})
+        self.assertIsInstance(self.started[0], Path)
 
     def test_card_buttons_sit_outside_the_check_form(self):
         page = self.get("/")[1]
