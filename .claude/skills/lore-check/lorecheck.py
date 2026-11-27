@@ -311,6 +311,42 @@ def remove_game(key):
     if GAMES.pop(key, None) is not None:
         _save_games()
 
+
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")
+
+
+def _wiki_origin(url):
+    """The wiki's https origin if it's a wiki we may fetch, else None. Report text is model output, so a link in it
+    must never decide what we fetch."""
+    u = urllib.parse.urlsplit(url)
+    origin = f"https://{(u.hostname or '').lower()}"
+    known = {w for g in (*GAMES.values(), *PRESETS.values()) for w in g["wikis"]}
+    ok = u.scheme == "https" and not u.port and (origin.endswith(WIKI_HOSTS) or origin in known)
+    return origin if ok else None
+
+
+def sources_block(text, get=None):
+    """A plain-text Sources section for a video description, built from a report's or brief's links: each wiki page
+    once, then the wiki's license credit (read from the wiki's own siteinfo)."""
+    pages = {}
+    for title, url in MD_LINK.findall(text):
+        origin = _wiki_origin(url)
+        if origin:
+            pages.setdefault(origin, {}).setdefault(url, title)
+    out = []
+    for origin, links in pages.items():
+        host = origin.removeprefix("https://")
+        try:
+            q = api(origin, {"action": "query", "meta": "siteinfo", "siprop": "general|rightsinfo"}, get)["query"]
+            name, rights = q["general"]["sitename"], q.get("rightsinfo") or {}
+        except (WikiError, KeyError, TypeError):
+            name, rights = host, {}
+        out.append(f"Sources ({name}, {host}):")
+        out += [f"- {title}: {url}" for url, title in links.items()]
+        license_ = f", licensed {rights['text']} ({rights['url']})" if rights.get("text") and rights.get("url") else ""
+        out += [f"Lore quotes from the {name}{license_}. Thanks to its contributors.", ""]
+    return "\n".join(out).strip()
+
 NEAR = 0.85
 # every quote mark becomes ' (a report re-quoting "x" as 'x' is still the page's words); dashes become -
 FOLD = str.maketrans({"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'",
@@ -452,6 +488,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("games", parents=[common], help="list known games")
     sub.add_parser("find", parents=[common], help="find a game's wiki by name or Fandom/wiki.gg URL").add_argument("name")
+    sub.add_parser("sources", parents=[common], help="a report's wiki links as a video-description Sources block"
+                   ).add_argument("report")
     sub.add_parser("read", parents=[common], help="file or YouTube link as numbered text").add_argument("src")
     s = sub.add_parser("search", parents=[common], help="wiki search")
     s.add_argument("game"), s.add_argument("terms")
@@ -481,6 +519,8 @@ def main(argv=None):
             if not hits:
                 raise WikiError(f"no Fandom or wiki.gg wiki found for {a.name!r}; try the wiki's https URL, or add other MediaWiki sites to games.json by hand")
             show(hits)  # saving is the app's job: the headless run must not be able to change games.json
+        elif a.cmd == "sources":
+            print(sources_block(Path(a.report).read_text(encoding="utf-8")))
         elif a.cmd == "read":
             print(read_input(a.src))
         elif a.cmd == "search":

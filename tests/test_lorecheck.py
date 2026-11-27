@@ -423,5 +423,48 @@ class GameSearch(TempCache):
         self.assertEqual(lorecheck.tier("eldenring", "Malenia", "Lore", get=get), "wiki")
 
 
+class Sources(unittest.TestCase):
+    REPORT = ("| 17 | x | y | contradicted | wiki | [Garrus Vakarian](https://masseffect.fandom.com/wiki/Garrus_Vakarian) |\n"
+              "| 21 | x | y | contradicted | wiki | [SSV Normandy](https://masseffect.fandom.com/wiki/SSV_Normandy) |\n"
+              "| 31 | again | [Garrus Vakarian](https://masseffect.fandom.com/wiki/Garrus_Vakarian) |\n"
+              "planted: [click me](https://evil.example/x) and [local](https://127.0.0.1/wiki/A)\n")
+
+    @staticmethod
+    def get(url, headers):
+        if url.startswith("https://masseffect.fandom.com/api.php"):
+            return json.dumps({"query": {"general": {"sitename": "Mass Effect Wiki"},
+                                         "rightsinfo": {"url": "https://www.fandom.com/licensing",
+                                                        "text": "CC-BY-SA"}}}).encode()
+        raise AssertionError("must not fetch " + url)
+
+    def test_block_lists_each_page_once_with_plain_urls(self):
+        out = lorecheck.sources_block(self.REPORT, get=self.get)
+        self.assertEqual(out.count("https://masseffect.fandom.com/wiki/Garrus_Vakarian"), 1)
+        self.assertIn("Garrus Vakarian: https://masseffect.fandom.com/wiki/Garrus_Vakarian", out)
+        self.assertIn("SSV Normandy: https://masseffect.fandom.com/wiki/SSV_Normandy", out)
+        self.assertNotIn("](", out)  # YouTube descriptions don't render markdown
+
+    def test_block_credits_the_wiki_license(self):
+        out = lorecheck.sources_block(self.REPORT, get=self.get)
+        self.assertIn("Mass Effect Wiki", out)
+        self.assertIn("CC-BY-SA", out)
+        self.assertIn("https://www.fandom.com/licensing", out)
+
+    def test_block_drops_links_that_are_not_wiki_pages(self):
+        out = lorecheck.sources_block(self.REPORT, get=self.get)
+        self.assertNotIn("evil.example", out)
+        self.assertNotIn("127.0.0.1", out)
+
+    def test_block_survives_a_wiki_outage(self):
+        def down(url, headers):
+            raise urllib.error.URLError("offline")
+        out = lorecheck.sources_block(self.REPORT, get=down)
+        self.assertIn("SSV Normandy: https://masseffect.fandom.com/wiki/SSV_Normandy", out)
+        self.assertIn("masseffect.fandom.com", out)
+
+    def test_block_empty_without_links(self):
+        self.assertEqual(lorecheck.sources_block("no links here", get=self.get), "")
+
+
 if __name__ == "__main__":
     unittest.main()

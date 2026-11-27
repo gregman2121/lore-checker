@@ -103,8 +103,17 @@ Add `--fresh` to skip the 7-day cache. Exit 3 means the wiki or the file failed:
    ## Not checked
    - Line N: what was skipped and why.
 
+   ## Footage
+   | Line | What to show | Game | Where in the game | Source |
+
    <N> confirmed, <N> contradicted, <N> context, <N> unverified
    ```
+
+   **Footage** is a shot list for the video's editor: one row per confirmed claim that shows something on screen
+   (a scene, a place, a character, a fight), in script order. "Game" and "Where in the game" (mission, location,
+   codex entry) come only from the pages you read: the mission page, the section heading (such as "Mass Effect 2"),
+   or the sentence itself. If no page you read says where it happens, write "not on the pages read". Never fill it
+   from memory. "Source" is the same `[Page title](url)` link as the claim.
 
    "Needs your call" holds every contradicted, quote real context different and couldn't verify claim. Links are the
    `url` from `verify`, written as `[Page title](url)`. Quotes stay short: one or two sentences, never whole codex
@@ -149,9 +158,21 @@ passed (exit 0)**, and every fact carries its tier and link.
    ## Where the wiki disagrees with itself
    - Two pages that say different things, both quoted. Leave the section out if there are none.
 
+   ## Shorts ideas
+   | # | Hook (spoken, 15 words or fewer) | Fact # | Why it works |
+
+   ## Footage
+   | Fact # | What to show | Game | Where in the game | Source |
+
    ## Pages read
    - [Title](url) for every page used.
    ```
+
+   **Shorts ideas**: the 5 facts from the table that would surprise a fan most (a little-known codex detail, a
+   reversal, a number), each with a hook line a narrator would open a 30-60 second Short with. The hook may only
+   say what its fact's quote says: no extra detail, no "the real reason", no speculation sold as fact.
+   **Footage**: what to capture for each fact that can be shown, with Game and Where in the game taken only from the
+   pages you read ("not on the pages read" otherwise; never from memory).
 
    Book-only facts say "book canon" in the Fact column. Quotes stay short: one or two sentences, never whole codex
    entries or book passages. Count the rows of the Facts table before writing the header line: the numbers in

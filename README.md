@@ -48,6 +48,16 @@ fact has a short quote that passed `verify`, a timeline, in-game lines worth quo
 pages it read. It's saved as `reports/lore-brief-<topic>-<date>.md`. Briefs need Claude; the Gemini engine only checks
 scripts. The Thessia brief took about 90 seconds on Sonnet, and every quote I spot-checked passed `verify`.
 
+## For the video itself
+
+- **Sources block.** Under every finished report or brief, the app shows a plain-text Sources section for the video
+  description: each wiki page used, once, with its URL, plus the wiki's license credit read from the wiki itself.
+  It's built by code, not the model. On the command line: `lorecheck.py sources <report.md>`.
+- **Footage.** Reports and briefs end with a shot list: what to show for each confirmed claim, and the game and
+  mission, taken only from the pages read. If no page says, it says "not on the pages read" instead of guessing.
+- **Shorts ideas.** Briefs pick the 5 most surprising facts and draft a spoken hook for each. A hook may only say
+  what its fact's quote says, but read it against the quote before you record.
+
 ## Source tiers
 
 Every verdict names where its quote came from:

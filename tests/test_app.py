@@ -169,6 +169,33 @@ class AppTests(unittest.TestCase):
         job = wait(app.start_job(None, "mass-effect", engine="gemini", gemini=gemini, topic="Thessia"))
         self.assertIn("need Claude", job["error"])
 
+    def test_finished_job_carries_sources_block(self):
+        old = app.lorecheck.sources_block
+        app.lorecheck.sources_block = lambda text: "Sources (W):\n- </textarea><script>x</script>: https://w"
+        self.addCleanup(setattr, app.lorecheck, "sources_block", old)
+
+        def run(cmd, **kw):
+            (self.dir / "lore-check-x.md").write_text("# report", encoding="utf-8")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        job = wait(app.start_job(self.input, "mass-effect", engine="sonnet", run=run))
+        self.assertIn("Sources (W)", job["sources"])
+        out = app.sources_html(job)
+        self.assertIn("&lt;/textarea&gt;&lt;script&gt;", out)
+        self.assertNotIn("<script>x", out)
+
+    def test_sources_failure_keeps_the_report(self):
+        def boom(text):
+            raise RuntimeError("wiki down")
+        old, app.lorecheck.sources_block = app.lorecheck.sources_block, boom
+        self.addCleanup(setattr, app.lorecheck, "sources_block", old)
+
+        def run(cmd, **kw):
+            (self.dir / "lore-check-x.md").write_text("# report", encoding="utf-8")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        job = wait(app.start_job(self.input, "mass-effect", engine="sonnet", run=run))
+        self.assertEqual(job["state"], "done")
+        self.assertEqual(app.sources_html(job), "")
+
     def test_describe_ignores_noise(self):
         self.assertEqual(app.describe("not json"), [])
         self.assertEqual(app.describe(json.dumps({"type": "result"})), [])

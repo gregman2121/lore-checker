@@ -218,6 +218,13 @@ def start_job(input_path, game, engine="auto", run=None, gemini=None, topic=None
                           "game": GAMES.get(game, {}).get("name", game), "stage": "read", "steps": [],
                           "lookups": 0, "progress": None, "started": time.time(), "finished": None}
 
+    def done(report):
+        try:  # the description block is a nicety: a wiki hiccup must not cost the report
+            job["sources"] = lorecheck.sources_block(report)
+        except Exception:
+            job["sources"] = ""
+        job.update(state="done", report=report)
+
     def on_line(line):
         for stage, text in describe(line):
             note(job, stage, text)
@@ -234,10 +241,10 @@ def start_job(input_path, game, engine="auto", run=None, gemini=None, topic=None
                                    "Pick Opus, Sonnet or Haiku and try again.")
             if model == "gemini":
                 job["engine"] = f"gemini ({why})"
-                return job.update(state="done", report=gemini(input_path, game, say=gemini_say(job)))
+                return done(gemini(input_path, game, say=gemini_say(job)))
             job["engine"] = f"claude {model} ({why})"
             try:
-                return job.update(state="done", report=run_claude(input_path, game, model, run, on_line, topic))
+                return done(run_claude(input_path, game, model, run, on_line, topic))
             except Exception as e:
                 if topic:
                     raise
@@ -245,7 +252,7 @@ def start_job(input_path, game, engine="auto", run=None, gemini=None, topic=None
             job["engine"] = f"gemini (fallback: {claude_error[:200]})"
             job.update(lookups=0, steps=[], stage="read")
             try:
-                job.update(state="done", report=gemini(input_path, game, say=gemini_say(job)))
+                done(gemini(input_path, game, say=gemini_say(job)))
             except Exception as e:
                 raise RuntimeError(f"{e}\n\nGemini ran because Claude failed first: {claude_error}") from None
         except Exception as e:  # anything at all: the page must show it, never hang on "checking"
@@ -469,6 +476,18 @@ Research briefs need Claude.</p>
 <div class="actions"><button type="submit">Go</button></div></form>""")
 
 
+def sources_html(job):
+    """The Sources block for the video description, ready to copy."""
+    text = job.get("sources") or ""
+    if not text:
+        return ""
+    rows = min(text.count("\n") + 2, 16)
+    return ('<section class="card"><h2>Video description: sources</h2>'
+            f'<textarea id="sources" readonly rows="{rows}" style="min-height:0">{html.escape(text)}</textarea>'
+            '<div class="actions"><button type="button" class="ghost" onclick="navigator.clipboard.writeText('
+            "document.getElementById('sources').value);this.textContent='Copied'\">Copy</button></div></section>")
+
+
 def elapsed(job):
     secs = int((job["finished"] or time.time()) - job["started"])
     return f"{secs // 60}:{secs % 60:02d}"
@@ -529,7 +548,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.send(200, page_html("Lore brief" if brief else "Lore check report",
                                         f'<p class="muted">{html.escape(job["engine"])} · '
                                         f'took {elapsed(job)}</p><section class="card report">'
-                                        f"{render_report(job['report'])}</section>"
+                                        f"{render_report(job['report'])}</section>{sources_html(job)}"
                                         '<a class="btn" href="/">Check another</a>', subtitle=sub))
 
     def do_POST(self):
