@@ -132,3 +132,8 @@ py -m unittest discover tests -v
 They run offline from saved wiki pages in `tests/fixtures/`. Those pages, and the short quotes in reports, come from
 the [Mass Effect Wiki](https://masseffect.fandom.com) on Fandom, under
 [CC BY-SA](https://www.fandom.com/licensing); credit goes to the wiki's contributors.
+
+## License
+
+The code is MIT (see [LICENSE](LICENSE)). The wiki text in `tests/fixtures/` and the quotes in reports are not
+covered by it: they stay CC BY-SA, as above.
